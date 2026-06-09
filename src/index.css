@@ -9,57 +9,56 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Base colors */
-    --background: 0 0% 100%;
-    --foreground: 215 25% 15%;
+    --background: 36 60% 98%;
+    --foreground: 180 15% 12%;
 
     /* Card colors */
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card-foreground: 180 15% 12%;
 
     /* Popover colors */
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover-foreground: 180 15% 12%;
 
-    /* Primary - Healthcare Teal */
-    --primary: 187 71% 42%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 187 71% 92%;
-    
-    /* Secondary - Solar Orange */
-    --secondary: 25 95% 53%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-light: 25 95% 95%;
+    /* Primary - Calming Teal */
+    --primary: 172 80% 26%;
+    --primary-foreground: 36 60% 98%;
+    --primary-light: 172 50% 92%;
+
+    /* Secondary - Warm Cream */
+    --secondary: 36 45% 94%;
+    --secondary-foreground: 172 80% 20%;
+    --secondary-light: 36 60% 97%;
 
     /* Muted */
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 36 30% 95%;
+    --muted-foreground: 0 0% 42%;
 
-    /* Accent - Warm Green */
-    --accent: 142 70% 45%;
+    /* Accent - Gentle Coral (for urgent CTAs only) */
+    --accent: 11 78% 58%;
     --accent-foreground: 0 0% 100%;
-    --accent-light: 142 70% 95%;
+    --accent-light: 11 78% 95%;
 
-    /* Destructive - Emergency Red */
-    --destructive: 0 84% 60%;
+    /* Destructive - same coral, used sparingly */
+    --destructive: 11 78% 58%;
     --destructive-foreground: 0 0% 100%;
 
     /* Border & Input */
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 187 71% 42%;
+    --border: 36 25% 88%;
+    --input: 36 25% 88%;
+    --ring: 172 80% 26%;
 
     --radius: 0.75rem;
-    
+
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(187 71% 42%) 0%, hsl(142 70% 45%) 100%);
-    --gradient-solar: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(45 95% 60%) 100%);
-    --gradient-emergency: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(15 90% 55%) 100%);
-    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(215 25% 15% / 0.6) 100%);
-    
+    --gradient-hero: linear-gradient(135deg, hsl(172 80% 26%) 0%, hsl(172 60% 38%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(36 60% 98%) 0%, hsl(36 45% 94%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(180 15% 12% / 0.5) 100%);
+
     /* Shadows */
-    --shadow-soft: 0 2px 20px hsl(187 71% 42% / 0.08);
-    --shadow-medium: 0 4px 30px hsl(187 71% 42% / 0.12);
-    --shadow-strong: 0 8px 40px hsl(187 71% 42% / 0.16);
+    --shadow-soft: 0 2px 20px hsl(172 80% 20% / 0.06);
+    --shadow-medium: 0 6px 30px hsl(172 80% 20% / 0.10);
+    --shadow-strong: 0 12px 50px hsl(172 80% 20% / 0.14);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -140,23 +139,22 @@ All colors MUST be HSL.
 
 @layer components {
   .btn-hero {
-    @apply bg-gradient-to-r from-primary to-accent text-white font-semibold 
-           px-8 py-4 rounded-xl shadow-lg hover:shadow-xl 
-           transform hover:scale-105 transition-all duration-300;
+    @apply bg-primary text-primary-foreground font-semibold
+           px-8 py-4 rounded-full shadow-[var(--shadow-medium)] hover:shadow-[var(--shadow-strong)]
+           hover:bg-primary/90 transition-all duration-300;
   }
-  
+
   .btn-emergency {
-    @apply bg-gradient-to-r from-destructive to-[hsl(15,90%,55%)] 
-           text-white font-bold px-8 py-4 rounded-xl shadow-lg 
-           hover:shadow-xl animate-pulse;
+    @apply bg-accent text-accent-foreground font-semibold
+           px-8 py-4 rounded-full shadow-[var(--shadow-medium)] hover:bg-accent/90 transition-all;
   }
-  
+
   .card-elevated {
-    @apply bg-card rounded-2xl p-6 shadow-[var(--shadow-medium)] 
+    @apply bg-card rounded-2xl p-6 shadow-[var(--shadow-soft)]
            hover:shadow-[var(--shadow-strong)] transition-all duration-300;
   }
-  
+
   .gradient-text {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+    @apply text-primary;
   }
 }

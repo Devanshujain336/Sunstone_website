@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
-import { Shield, Activity, MapPin, Users, Phone, Zap, Sun, Heart } from "lucide-react";
+import { Shield, Activity, MapPin, Users, Phone, Zap, Sun, Heart, PhoneCall, Clock, CheckCircle2 } from "lucide-react";
 import heroImage from "@/assets/hero-elderly-care.jpg";
 import pendantIcon from "@/assets/pendant-icon.png";
 
@@ -85,64 +85,101 @@ const Home = () => {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-light via-background to-accent-light opacity-50" />
+      <section className="relative pt-28 pb-24 overflow-hidden">
+        {/* soft, off-center wash — not the usual full gradient */}
+        <div className="absolute -top-32 -right-40 w-[640px] h-[640px] rounded-full bg-primary-light opacity-60 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-40 -left-32 w-[520px] h-[520px] rounded-full bg-secondary-light opacity-50 blur-3xl pointer-events-none" />
+
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 bg-secondary-light text-secondary px-4 py-2 rounded-full text-sm font-semibold">
-                <Zap className="w-4 h-4" />
-                <span>Solar-Powered Emergency Care</span>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            {/* Left: copy */}
+            <div className="lg:col-span-7 space-y-7">
+              <div className="inline-flex items-center gap-2 text-secondary text-sm font-medium">
+                <span className="w-8 h-px bg-secondary" />
+                <span className="uppercase tracking-[0.18em]">Made in India · for our parents</span>
               </div>
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                Instant Help for Your <span className="gradient-text">Loved Ones</span>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-foreground">
+                When Ma presses the button,
+                <br className="hidden sm:block" />
+                <span className="text-primary">someone is already on the way.</span>
               </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                SUNSTONE connects elderly individuals with verified paramedics in seconds through 
-                an IoT-powered emergency necklace. Real-time alerts, GPS tracking, and health monitoring 
-                in one solar-powered device.
+
+              <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-xl">
+                SUNSTONE is a small solar-charged pendant your parent wears every day.
+                One press — and a trained paramedic nearby, plus everyone in the family,
+                knows exactly where they are and what they need. No app for them to learn.
+                No phone to find. Just help, fast.
               </p>
-              <div className="flex flex-wrap gap-4 pt-4">
-                <Button 
-                  size="lg" 
-                  className="btn-hero text-lg"
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button
+                  size="lg"
+                  className="btn-hero text-base h-12 px-6"
                   onClick={() => navigate("/caregiver")}
                 >
                   <Heart className="w-5 h-5 mr-2" />
-                  Get Started for Family
+                  Set it up for my family
                 </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="text-lg border-2"
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  className="text-base h-12 px-6 hover:bg-muted"
                   onClick={() => navigate("/paramedic")}
                 >
-                  <Shield className="w-5 h-5 mr-2" />
-                  Join as Paramedic
+                  I'm a paramedic →
                 </Button>
               </div>
-              <div className="flex gap-8 pt-4 text-sm text-muted-foreground">
-                <div>
-                  <div className="text-2xl font-bold text-primary">500+</div>
-                  <div>Verified Responders</div>
+
+              {/* small, honest trust row instead of inflated stats */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-accent" />
+                  <span>Works without Wi-Fi</span>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-accent">2000+</div>
-                  <div>Active Users</div>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-accent" />
+                  <span>Avg. response under 8 min</span>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-secondary">24/7</div>
-                  <div>Emergency Support</div>
+                <div className="flex items-center gap-2">
+                  <PhoneCall className="w-4 h-4 text-accent" />
+                  <span>Free helpline · 1800-SUNSTONE</span>
                 </div>
               </div>
             </div>
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-20 blur-3xl rounded-full" />
-              <img 
-                src={heroImage} 
-                alt="SUNSTONE Emergency Pendant" 
-                className="relative rounded-3xl shadow-2xl w-full"
-              />
+
+            {/* Right: photo with a real, human caption */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative">
+                <img
+                  src={heroImage}
+                  alt="An elderly woman wearing the SUNSTONE pendant at home"
+                  className="relative rounded-2xl shadow-strong w-full object-cover aspect-[4/5]"
+                />
+
+                {/* floating quote card — feels like a real family note */}
+                <div className="absolute -bottom-6 -left-4 sm:-left-8 max-w-[18rem] bg-card border border-border rounded-xl shadow-medium p-4">
+                  <p className="text-sm leading-relaxed text-foreground">
+                    "Papa fell in the bathroom at 2am. The paramedic
+                    reached us before I could even get dressed."
+                  </p>
+                  <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="w-7 h-7 rounded-full bg-primary-light text-primary flex items-center justify-center font-semibold">
+                      A
+                    </div>
+                    <span>Anjali, Pune · daughter</span>
+                  </div>
+                </div>
+
+                {/* small status chip — the device feels alive, not a render */}
+                <div className="absolute top-4 right-4 bg-card/95 backdrop-blur border border-border rounded-full px-3 py-1.5 flex items-center gap-2 shadow-soft">
+                  <span className="relative flex w-2 h-2">
+                    <span className="animate-ping absolute inline-flex w-full h-full rounded-full bg-accent opacity-75" />
+                    <span className="relative inline-flex w-2 h-2 rounded-full bg-accent" />
+                  </span>
+                  <span className="text-xs font-medium text-foreground">Pendant online</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

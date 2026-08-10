@@ -245,7 +245,7 @@ const ParamedicDashboard = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Stats */}
         <div className="grid md:grid-cols-4 gap-4 mb-8">
-          <Card className="p-6">
+          <Card className="glass-card">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Pending</p>
@@ -254,7 +254,7 @@ const ParamedicDashboard = () => {
               <AlertCircle className="w-10 h-10 text-destructive/20" />
             </div>
           </Card>
-          <Card className="p-6">
+          <Card className="glass-card">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Active</p>
@@ -263,7 +263,7 @@ const ParamedicDashboard = () => {
               <Activity className="w-10 h-10 text-primary/20" />
             </div>
           </Card>
-          <Card className="p-6">
+          <Card className="glass-card">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Completed Today</p>
@@ -272,7 +272,7 @@ const ParamedicDashboard = () => {
               <CheckCircle className="w-10 h-10 text-accent/20" />
             </div>
           </Card>
-          <Card className="p-6">
+          <Card className="glass-card">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Avg. Response</p>
@@ -316,7 +316,7 @@ const ParamedicDashboard = () => {
               <EmergencyCard key={emergency.id} emergency={emergency} />
             ))
           ) : (
-            <Card className="p-12 text-center">
+            <Card className="glass-card p-12 text-center">
               <div className="w-20 h-20 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center">
                 <Bell className="w-10 h-10 text-muted-foreground" />
               </div>

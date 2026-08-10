@@ -160,8 +160,8 @@ All colors MUST be HSL.
 
 @layer components {
   .glass-panel {
-    @apply rounded-3xl border border-white/60 bg-[var(--gradient-glass)]
-           backdrop-blur-xl shadow-[var(--shadow-glass)];
+    @apply !rounded-3xl !border !border-white/60 !bg-[image:var(--gradient-glass)]
+           backdrop-blur-xl !shadow-[var(--shadow-glass)];
   }
 
   .glass-card {
@@ -170,7 +170,7 @@ All colors MUST be HSL.
   }
 
   .glass-nav {
-    @apply border-b border-white/60 bg-white/60 backdrop-blur-2xl
+    @apply border-b border-white/60 !bg-white/60 backdrop-blur-2xl
            shadow-[0_1px_0_hsl(0_0%_100%/0.6)];
   }
 

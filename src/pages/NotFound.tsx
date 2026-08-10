@@ -1,8 +1,11 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Home } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);
@@ -10,14 +13,28 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="glass-card max-w-md w-full text-center py-12">
+      <div className="glass-card max-w-md w-full text-center py-12 px-6">
         <h1 className="mb-3 text-5xl font-bold text-primary">404</h1>
         <p className="mb-6 text-lg text-muted-foreground">
           We couldn’t find that page. Let’s get you back to safety.
         </p>
-        <a href="/" className="btn-hero inline-block">
-          Return to Home
-        </a>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Button 
+            variant="outline" 
+            onClick={() => navigate(-1)} 
+            className="gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Go Back
+          </Button>
+          <Button 
+            onClick={() => navigate("/")} 
+            className="btn-hero gap-2"
+          >
+            <Home className="w-4 h-4" />
+            Return to Home
+          </Button>
+        </div>
       </div>
     </div>
   );

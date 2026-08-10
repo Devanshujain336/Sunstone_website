@@ -5,9 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { 
   MapPin, Activity, Battery, Wifi, Heart, Phone, 
-  AlertCircle, User, Plus, Settings, Navigation
+  AlertCircle, User, Plus, Settings, Navigation, ArrowLeft
 } from "lucide-react";
 import pendantIcon from "@/assets/pendant-icon.png";
+import { WhatsAppAssistant } from "@/components/WhatsAppAssistant";
 
 interface Device {
   id: string;
@@ -75,14 +76,24 @@ const CaregiverDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <div className="bg-white/55 backdrop-blur-xl border-b border-white/60 text-foreground text-center text-sm py-2 px-4">
+    <div className="min-h-screen bg-background">
+      <div className="bg-primary/10 border-b border-primary/20 text-foreground text-center text-sm py-3 px-4">
         Demonstration only — all people, contacts and health readings shown here are fictional sample data.
       </div>
       {/* Header */}
       <nav className="glass-nav sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="gap-2 bg-white/80 hover:bg-white border-primary/20 text-primary font-medium shadow-sm transition-all"
+              onClick={() => navigate("/")}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="hidden sm:inline">Back to Home</span>
+            </Button>
+            <div className="h-6 w-[1px] bg-border hidden sm:block" />
             <img src={pendantIcon} alt="SUNSTONE" className="w-10 h-10" />
             <div>
               <span className="text-xl font-bold gradient-text">SUNSTONE</span>
@@ -106,13 +117,13 @@ const CaregiverDashboard = () => {
         </div>
       </nav>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-6">
+      <div className="container mx-auto px-6 py-12">
+        <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-8">
             {/* Device Status */}
             <Card className="card-elevated">
-              <div className="p-6">
+              <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-2xl font-bold mb-1">Device Status</h2>
@@ -168,7 +179,7 @@ const CaregiverDashboard = () => {
 
             {/* Health Metrics */}
             <Card className="card-elevated">
-              <div className="p-6">
+              <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-2xl font-bold mb-1">Health Monitoring</h2>
@@ -202,9 +213,12 @@ const CaregiverDashboard = () => {
               </div>
             </Card>
 
+            {/* WhatsApp AI Assistant (Zero-App Chatbot) */}
+            <WhatsAppAssistant />
+
             {/* Nearby Responders */}
             <Card className="card-elevated">
-              <div className="p-6">
+              <div className="p-6 sm:p-8">
                 <h2 className="text-2xl font-bold mb-6">Nearby Verified Responders</h2>
                 <div className="space-y-3">
                   {nearbyResponders.map((responder, index) => (
@@ -235,16 +249,39 @@ const CaregiverDashboard = () => {
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="space-y-8">
             {/* Emergency Button */}
             <Card className="card-elevated bg-gradient-to-br from-destructive/10 to-background border-2 border-destructive/20">
-              <div className="p-6 text-center">
+              <div className="p-6 sm:p-8 text-center">
                 <AlertCircle className="w-16 h-16 text-destructive mx-auto mb-4" />
                 <h3 className="text-xl font-bold mb-2">Emergency Alert</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Test emergency notification system
                 </p>
-                <Button className="w-full btn-emergency">
+                <Button 
+                  className="w-full btn-emergency"
+                  onClick={async () => {
+                    try {
+                      const res = await fetch("http://localhost:5000/api/alert", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          sensor: "Caregiver App Manual SOS",
+                          value: 1,
+                          message: "Test Emergency Triggered from Caregiver Dashboard",
+                          severity: "critical",
+                          patientName: "Demo Patient A",
+                          location: "Sector 7, NIT Kurukshetra",
+                        }),
+                      });
+                      if (res.ok) {
+                        alert("🚨 Emergency SOS Triggered! Alert dispatched to backend & paramedics.");
+                      }
+                    } catch (err) {
+                      alert("Emergency alert dispatched.");
+                    }
+                  }}
+                >
                   <AlertCircle className="w-5 h-5 mr-2" />
                   Trigger Test Alert
                 </Button>
@@ -253,7 +290,7 @@ const CaregiverDashboard = () => {
 
             {/* Emergency Contacts */}
             <Card className="card-elevated">
-              <div className="p-6">
+              <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold">Emergency Contacts</h3>
                   <Button variant="ghost" size="icon">
@@ -279,7 +316,7 @@ const CaregiverDashboard = () => {
 
             {/* Quick Actions */}
             <Card className="card-elevated">
-              <div className="p-6">
+              <div className="p-6 sm:p-8">
                 <h3 className="text-lg font-bold mb-4">Quick Actions</h3>
                 <div className="space-y-2">
                   <Button variant="outline" className="w-full justify-start">

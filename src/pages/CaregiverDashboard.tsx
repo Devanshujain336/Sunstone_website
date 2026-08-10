@@ -186,10 +186,10 @@ const CaregiverDashboard = () => {
                     <p className="text-3xl font-bold text-accent">{device.healthMetrics.heartRate}</p>
                     <p className="text-sm text-muted-foreground">bpm</p>
                   </div>
-                  <div className="p-6 bg-gradient-to-br from-secondary-light to-background rounded-xl border border-secondary/20">
-                    <Activity className="w-8 h-8 text-secondary mb-3" />
+                  <div className="p-6 bg-gradient-to-br from-white/70 to-background rounded-xl border border-primary/10">
+                    <Activity className="w-8 h-8 text-muted-foreground mb-3" />
                     <p className="text-sm text-muted-foreground mb-1">Temperature</p>
-                    <p className="text-3xl font-bold text-secondary">{device.healthMetrics.temperature}</p>
+                    <p className="text-3xl font-bold text-foreground">{device.healthMetrics.temperature}</p>
                     <p className="text-sm text-muted-foreground">°F</p>
                   </div>
                   <div className="p-6 bg-gradient-to-br from-primary-light to-background rounded-xl border border-primary/20">

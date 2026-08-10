@@ -279,11 +279,6 @@ const ParamedicDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="bg-primary/10 border-b border-primary/20 text-foreground text-center text-sm py-3 px-4 flex items-center justify-center gap-2">
-        <Sparkles className="w-4 h-4 text-primary" />
-        Demonstration Mode — Real-time telemetry synced with HW-827 Heart Rate & ADXL345 Fall Sensors
-      </div>
-
       {/* Header */}
       <nav className="glass-nav sticky top-0 z-50">
         <div className="container mx-auto px-6 py-5 flex items-center justify-between">

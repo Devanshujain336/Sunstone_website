@@ -2,118 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    /* Wispr Flow Inspired Dark Palette (Base fallback) */
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
+    /* Whitish Light Theme Palette */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
-    --card: 224 71% 7%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 224 71% 7%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    /* Primary - Vibrant Neon Teal */
-    --primary: 172 90% 45%;
-    --primary-foreground: 224 71% 4%;
-    --primary-light: 172 90% 20%;
+    /* Primary - Deep Professional Teal */
+    --primary: 172 90% 32%;
+    --primary-foreground: 210 40% 98%;
+    --primary-light: 172 90% 94%;
 
-    /* Secondary - Slate 800 */
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --secondary-light: 215 28% 22%;
+    /* Secondary - Light Slate */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-light: 210 40% 92%;
 
     /* Muted */
-    --muted: 215 28% 12%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
     /* Accent - Vibrant Amber/Coral */
-    --accent: 25 95% 55%;
-    --accent-foreground: 224 71% 4%;
-    --accent-light: 25 95% 20%;
+    --accent: 25 95% 42%;
+    --accent-foreground: 210 40% 98%;
+    --accent-light: 25 95% 94%;
 
     /* Destructive */
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 50%;
     --destructive-foreground: 210 40% 98%;
 
     /* Border & Input */
-    --border: 215 28% 15%;
-    --input: 215 28% 15%;
-    --ring: 172 90% 45%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 172 90% 32%;
 
     --radius: 0.75rem;
 
-    /* Dark Glass Surfaces */
-    --glass-bg: 224 71% 7%;
-    --glass-tint: 215 28% 12%;
-    --glass-border: 215 28% 20%;
+    /* Light Glass Surfaces */
+    --glass-bg: 255 255 255 / 0.75;
+    --glass-tint: 210 40% 96.1% / 0.3;
+    --glass-border: 214.3 31.8% 91.4% / 0.6;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(172 90% 45%) 0%, hsl(172 90% 25%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(224 71% 7%) 0%, hsl(215 28% 12%) 100%);
-    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(224 71% 4% / 0.8) 100%);
-    --gradient-glass: linear-gradient(145deg, hsl(215 28% 12% / 0.4) 0%, hsl(215 28% 12% / 0.1) 100%);
-    --gradient-aurora: radial-gradient(40% 40% at 15% 10%, hsl(172 90% 45% / 0.08) 0%, transparent 60%),
-                       radial-gradient(40% 40% at 85% 10%, hsl(196 85% 55% / 0.08) 0%, transparent 60%),
-                       radial-gradient(40% 40% at 50% 90%, hsl(25 95% 55% / 0.05) 0%, transparent 60%);
+    --gradient-hero: linear-gradient(135deg, hsl(172 90% 38%) 0%, hsl(172 90% 22%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(210 40% 96.1%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(210 40% 98% / 0.8) 100%);
+    --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.75) 100%);
+    --gradient-aurora: radial-gradient(40% 40% at 15% 10%, hsl(172 90% 45% / 0.05) 0%, transparent 60%),
+                       radial-gradient(40% 40% at 85% 10%, hsl(196 85% 55% / 0.05) 0%, transparent 60%),
+                       radial-gradient(40% 40% at 50% 90%, hsl(25 95% 55% / 0.03) 0%, transparent 60%);
 
     /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.2);
-    --shadow-medium: 0 8px 30px hsl(0 0% 0% / 0.3);
-    --shadow-strong: 0 16px 40px hsl(0 0% 0% / 0.4);
-    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.3), inset 0 1px 0 hsl(210 40% 98% / 0.05);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04);
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.06);
+    --shadow-strong: 0 16px 40px rgba(0, 0, 0, 0.09);
+    --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.6);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    --sidebar-background: 224 71% 4%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 172 90% 45%;
-    --sidebar-primary-foreground: 224 71% 4%;
-    --sidebar-accent: 215 28% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 215 28% 15%;
-    --sidebar-ring: 172 90% 45%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 172 90% 32%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 172 90% 32%;
   }
 
-  /* Force .dark variables to be identical to root for consistency, since we force dark mode */
+  /* Sync .dark context to ensure everything stays light-mode even if .dark class is active */
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
-    --card: 224 71% 7%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 224 71% 7%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 172 90% 45%;
-    --primary-foreground: 224 71% 4%;
-    --primary-light: 172 90% 20%;
+    --primary: 172 90% 32%;
+    --primary-foreground: 210 40% 98%;
+    --primary-light: 172 90% 94%;
 
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --secondary-light: 215 28% 22%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-light: 210 40% 92%;
 
-    --muted: 215 28% 12%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 25 95% 55%;
-    --accent-foreground: 224 71% 4%;
-    --accent-light: 25 95% 20%;
+    --accent: 25 95% 42%;
+    --accent-foreground: 210 40% 98%;
+    --accent-light: 25 95% 94%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 50%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 215 28% 15%;
-    --input: 215 28% 15%;
-    --ring: 172 90% 45%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 172 90% 32%;
   }
 }
 
@@ -123,10 +129,11 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30;
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
   }
 
-  /* Deep subtle aurora wash behind every page */
+  /* Deep subtle light aurora wash behind every page */
   body::before {
     content: "";
     position: fixed;
@@ -137,29 +144,30 @@ All colors MUST be HSL.
   }
   
   h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
     @apply font-bold tracking-tight text-foreground;
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply !rounded-3xl !border !border-white/5 !bg-[image:var(--gradient-glass)]
+    @apply !rounded-3xl !border !border-slate-200/50 !bg-white/70
            backdrop-blur-xl !shadow-[var(--shadow-glass)];
   }
 
   .glass-card {
     @apply glass-panel p-6 sm:p-8 transition-all duration-300
-           hover:-translate-y-1 hover:!shadow-[var(--shadow-strong)] hover:border-white/10;
+           hover:-translate-y-1 hover:!shadow-[var(--shadow-strong)] hover:border-slate-200/80;
   }
 
   .glass-nav {
-    @apply border-b border-white/5 !bg-background/80 backdrop-blur-2xl
+    @apply border-b border-slate-200/50 !bg-white/80 backdrop-blur-2xl
            shadow-sm;
   }
 
   .glass-tile {
-    @apply rounded-2xl border border-white/5 bg-white/5 backdrop-blur-lg
-           shadow-[var(--shadow-soft)] hover:bg-white/10 transition-colors;
+    @apply rounded-2xl border border-slate-200/50 bg-slate-50/50 backdrop-blur-lg
+           shadow-[var(--shadow-soft)] hover:bg-slate-50/95 transition-colors;
   }
 
   .btn-hero {

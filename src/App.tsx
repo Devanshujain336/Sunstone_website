@@ -4,10 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import Auth from "./pages/Auth";
 import ParamedicDashboard from "./pages/ParamedicDashboard";
 import CaregiverDashboard from "./pages/CaregiverDashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,23 +18,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route
-            path="/paramedic"
-            element={
-              <ProtectedRoute requiredRole="paramedic">
-                <ParamedicDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/caregiver"
-            element={
-              <ProtectedRoute requiredRole="caregiver">
-                <CaregiverDashboard />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/paramedic" element={<ParamedicDashboard />} />
+          <Route path="/caregiver" element={<CaregiverDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

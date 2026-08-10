@@ -75,12 +75,12 @@ const CaregiverDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <div className="bg-secondary/20 text-foreground text-center text-sm py-2 px-4">
+    <div className="min-h-screen">
+      <div className="bg-white/55 backdrop-blur-xl border-b border-white/60 text-foreground text-center text-sm py-2 px-4">
         Demonstration only — all people, contacts and health readings shown here are fictional sample data.
       </div>
       {/* Header */}
-      <nav className="bg-background border-b border-border sticky top-0 z-50">
+      <nav className="glass-nav sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={pendantIcon} alt="SUNSTONE" className="w-10 h-10" />
@@ -127,21 +127,21 @@ const CaregiverDashboard = () => {
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-4 mb-6">
-                  <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 glass-tile">
                     <Battery className={`w-8 h-8 ${device.battery > 20 ? "text-accent" : "text-destructive"}`} />
                     <div>
                       <p className="text-sm text-muted-foreground">Battery</p>
                       <p className="text-xl font-bold">{device.battery}%</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 glass-tile">
                     <Wifi className={`w-8 h-8 ${device.connected ? "text-accent" : "text-muted-foreground"}`} />
                     <div>
                       <p className="text-sm text-muted-foreground">Connection</p>
                       <p className="text-xl font-bold">{device.connected ? "Strong" : "Weak"}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 glass-tile">
                     <MapPin className="w-8 h-8 text-primary" />
                     <div>
                       <p className="text-sm text-muted-foreground">Last Seen</p>
@@ -210,7 +210,7 @@ const CaregiverDashboard = () => {
                   {nearbyResponders.map((responder, index) => (
                     <div 
                       key={index}
-                      className="flex items-center justify-between p-4 bg-muted/50 rounded-xl hover:bg-muted transition-colors"
+                      className="flex items-center justify-between p-4 glass-tile hover:bg-muted transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold">
@@ -262,7 +262,7 @@ const CaregiverDashboard = () => {
                 </div>
                 <div className="space-y-3">
                   {emergencyContacts.map((contact, index) => (
-                    <div key={index} className="flex items-start gap-3 p-3 bg-muted/50 rounded-xl">
+                    <div key={index} className="flex items-start gap-3 p-3 glass-tile">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white flex-shrink-0">
                         <User className="w-5 h-5" />
                       </div>

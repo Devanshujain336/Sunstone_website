@@ -205,12 +205,12 @@ const ParamedicDashboard = () => {
   );
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <div className="bg-secondary/20 text-foreground text-center text-sm py-2 px-4">
+    <div className="min-h-screen">
+      <div className="bg-white/55 backdrop-blur-xl border-b border-white/60 text-foreground text-center text-sm py-2 px-4">
         Demonstration only — all people, contacts and health readings shown here are fictional sample data.
       </div>
       {/* Header */}
-      <nav className="bg-background border-b border-border sticky top-0 z-50">
+      <nav className="glass-nav sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={pendantIcon} alt="SUNSTONE" className="w-10 h-10" />

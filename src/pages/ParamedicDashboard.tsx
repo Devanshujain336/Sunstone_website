@@ -34,10 +34,10 @@ const ParamedicDashboard = () => {
   const [emergencies] = useState<Emergency[]>([
     {
       id: "EMG001",
-      patientName: "Ramesh Kumar",
+      patientName: "Demo Patient A",
       age: 72,
       location: "Sector 7, NIT Kurukshetra",
-      exactLocation: "Building A-3, First Floor, Room 102",
+      exactLocation: "Sample Building, Floor 1",
       distance: "1.2 km",
       time: "2 minutes ago",
       healthInfo: {
@@ -46,11 +46,11 @@ const ParamedicDashboard = () => {
         conditions: ["Diabetes", "Hypertension"],
       },
       status: "pending",
-      caregiverPhone: "+91-98765-43210",
+      caregiverPhone: "+91-99999-00001",
     },
     {
       id: "EMG002",
-      patientName: "Sunita Sharma",
+      patientName: "Demo Patient B",
       age: 68,
       location: "Sector 12, NIT Kurukshetra",
       exactLocation: "Behind Library, Faculty Quarters",
@@ -62,14 +62,14 @@ const ParamedicDashboard = () => {
         conditions: ["Arthritis"],
       },
       status: "pending",
-      caregiverPhone: "+91-98765-12345",
+      caregiverPhone: "+91-99999-00002",
     },
   ]);
 
   const [activeEmergencies] = useState<Emergency[]>([
     {
       id: "EMG003",
-      patientName: "Amit Verma",
+      patientName: "Demo Patient C",
       age: 75,
       location: "Sector 3, NIT Kurukshetra",
       exactLocation: "Near Main Gate, Security Office",
@@ -81,7 +81,7 @@ const ParamedicDashboard = () => {
         conditions: ["Heart Disease"],
       },
       status: "accepted",
-      caregiverPhone: "+91-98765-67890",
+      caregiverPhone: "+91-99999-00003",
     },
   ]);
 
@@ -206,6 +206,9 @@ const ParamedicDashboard = () => {
 
   return (
     <div className="min-h-screen bg-muted/30">
+      <div className="bg-secondary/20 text-foreground text-center text-sm py-2 px-4">
+        Demonstration only — all people, contacts and health readings shown here are fictional sample data.
+      </div>
       {/* Header */}
       <nav className="bg-background border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -230,7 +233,7 @@ const ParamedicDashboard = () => {
                 AK
               </div>
               <div className="text-sm">
-                <p className="font-semibold">Arjun Kumar</p>
+                <p className="font-semibold">Demo Responder</p>
                 <p className="text-muted-foreground">Paramedic</p>
               </div>
             </div>

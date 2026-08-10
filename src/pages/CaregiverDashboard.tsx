@@ -36,7 +36,7 @@ const CaregiverDashboard = () => {
   // Demo data
   const [device] = useState<Device>({
     id: "SUN-KKR-001",
-    userName: "Ramesh Kumar",
+    userName: "Demo Patient A",
     battery: 87,
     connected: true,
     lastSeen: "Just now",
@@ -50,13 +50,13 @@ const CaregiverDashboard = () => {
   });
 
   const [emergencyContacts] = useState<EmergencyContact[]>([
-    { name: "Priya Kumar", phone: "+91-98765-43210", relation: "Daughter" },
-    { name: "Dr. Sanjeev Sharma", phone: "+91-98765-12345", relation: "Family Doctor" },
-    { name: "Rajesh Kumar", phone: "+91-98765-67890", relation: "Son" },
+    { name: "Demo Contact 1", phone: "+91-99999-00001", relation: "Daughter" },
+    { name: "Demo Doctor", phone: "+91-99999-00002", relation: "Family Doctor" },
+    { name: "Demo Contact 2", phone: "+91-99999-00003", relation: "Son" },
   ]);
 
   const [nearbyResponders] = useState([
-    { name: "Arjun Kumar", role: "Paramedic", distance: "1.2 km", available: true },
+    { name: "Demo Responder", role: "Paramedic", distance: "1.2 km", available: true },
     { name: "Meera Patel", role: "Nurse", distance: "1.8 km", available: true },
     { name: "Dr. Amit Singh", role: "Emergency Doctor", distance: "2.3 km", available: false },
   ]);
@@ -76,6 +76,9 @@ const CaregiverDashboard = () => {
 
   return (
     <div className="min-h-screen bg-muted/30">
+      <div className="bg-secondary/20 text-foreground text-center text-sm py-2 px-4">
+        Demonstration only — all people, contacts and health readings shown here are fictional sample data.
+      </div>
       {/* Header */}
       <nav className="bg-background border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -95,7 +98,7 @@ const CaregiverDashboard = () => {
                 PK
               </div>
               <div className="text-sm">
-                <p className="font-semibold">Priya Kumar</p>
+                <p className="font-semibold">Demo Contact 1</p>
                 <p className="text-muted-foreground">Caregiver</p>
               </div>
             </div>

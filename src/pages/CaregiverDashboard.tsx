@@ -76,6 +76,9 @@ const CaregiverDashboard = () => {
 
   return (
     <div className="min-h-screen bg-muted/30">
+      <div className="bg-secondary/20 text-foreground text-center text-sm py-2 px-4">
+        Demonstration only — all people, contacts and health readings shown here are fictional sample data.
+      </div>
       {/* Header */}
       <nav className="bg-background border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">

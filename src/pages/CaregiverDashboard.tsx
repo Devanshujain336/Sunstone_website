@@ -50,9 +50,9 @@ const CaregiverDashboard = () => {
   });
 
   const [emergencyContacts] = useState<EmergencyContact[]>([
-    { name: "Priya Kumar", phone: "+91-98765-43210", relation: "Daughter" },
-    { name: "Dr. Sanjeev Sharma", phone: "+91-98765-12345", relation: "Family Doctor" },
-    { name: "Rajesh Kumar", phone: "+91-98765-67890", relation: "Son" },
+    { name: "Priya Kumar", phone: "+91-99999-00001", relation: "Daughter" },
+    { name: "Dr. Sanjeev Sharma", phone: "+91-99999-00002", relation: "Family Doctor" },
+    { name: "Rajesh Kumar", phone: "+91-99999-00003", relation: "Son" },
   ]);
 
   const [nearbyResponders] = useState([

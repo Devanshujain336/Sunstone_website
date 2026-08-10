@@ -46,7 +46,7 @@ const ParamedicDashboard = () => {
         conditions: ["Diabetes", "Hypertension"],
       },
       status: "pending",
-      caregiverPhone: "+91-98765-43210",
+      caregiverPhone: "+91-99999-00001",
     },
     {
       id: "EMG002",
@@ -62,7 +62,7 @@ const ParamedicDashboard = () => {
         conditions: ["Arthritis"],
       },
       status: "pending",
-      caregiverPhone: "+91-98765-12345",
+      caregiverPhone: "+91-99999-00002",
     },
   ]);
 
@@ -81,7 +81,7 @@ const ParamedicDashboard = () => {
         conditions: ["Heart Disease"],
       },
       status: "accepted",
-      caregiverPhone: "+91-98765-67890",
+      caregiverPhone: "+91-99999-00003",
     },
   ]);
 

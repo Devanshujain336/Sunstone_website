@@ -166,7 +166,7 @@ All colors MUST be HSL.
 
   .glass-card {
     @apply glass-panel p-6 transition-all duration-300
-           hover:-translate-y-0.5 hover:shadow-[var(--shadow-strong)];
+           hover:-translate-y-0.5 hover:!shadow-[var(--shadow-strong)];
   }
 
   .glass-nav {

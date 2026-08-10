@@ -210,7 +210,7 @@ const CaregiverDashboard = () => {
                   {nearbyResponders.map((responder, index) => (
                     <div 
                       key={index}
-                      className="flex items-center justify-between p-4 glass-tile hover:bg-muted transition-colors"
+                      className="flex items-center justify-between p-4 glass-tile hover:bg-white/80 transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold">

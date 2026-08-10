@@ -65,7 +65,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       {/* Navigation */}
       <nav className="fixed top-0 w-full glass-nav z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -86,7 +86,7 @@ const Home = () => {
 
       {/* HERO */}
       <section className="relative pt-28 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[var(--gradient-warm)] pointer-events-none" />
+        
         <div className="container mx-auto px-4 relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-7">
@@ -361,7 +361,7 @@ const Home = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Questions families often ask us.</h2>
           <div className="space-y-4">
             {faqs.map((f) => (
-              <details key={f.q} className="group bg-card border border-border rounded-2xl px-5 py-4">
+              <details key={f.q} className="group glass-tile px-5 py-4">
                 <summary className="flex items-center justify-between cursor-pointer list-none font-medium">
                   {f.q}
                   <ChevronRight className="w-5 h-5 text-primary transition-transform group-open:rotate-90" />
@@ -374,7 +374,7 @@ const Home = () => {
       </section>
 
       {/* FOOTER CTA */}
-      <section className="py-24 bg-primary text-primary-foreground">
+      <section className="py-24">
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
             Your loved ones deserve to feel safe.
@@ -392,7 +392,7 @@ const Home = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-10 border-t border-border bg-background">
+      <footer className="py-10 border-t border-white/60 bg-white/50 backdrop-blur-xl">
         <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
             <img src={pendantIcon} alt="" className="w-6 h-6" />

@@ -375,7 +375,8 @@ const Home = () => {
 
       {/* FOOTER CTA */}
       <section className="py-24">
-        <div className="container mx-auto px-4 text-center max-w-2xl">
+        <div className="container mx-auto px-4">
+        <div className="glass-panel mx-auto max-w-3xl text-center px-6 py-14 bg-[image:var(--gradient-hero)] text-primary-foreground">
           <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
             Your loved ones deserve to feel safe.
           </h2>
@@ -388,6 +389,7 @@ const Home = () => {
           >
             Start your free trial today
           </Button>
+        </div>
         </div>
       </section>
 

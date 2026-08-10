@@ -28,7 +28,7 @@ const ParamedicTrust = () => {
 
   const fetchTrustStats = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/trust/stats");
+      const res = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/trust/stats");
       if (res.ok) {
         const data = await res.json();
         setStats(data);

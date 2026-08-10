@@ -40,7 +40,7 @@ const ParamedicDashboard = () => {
   const [paramedicProfile, setParamedicProfile] = useState<any>(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/paramedic/profile")
+    fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/paramedic/profile")
       .then((res) => res.json())
       .then((data) => setParamedicProfile(data))
       .catch((err) => console.error("Failed to load profile", err));
@@ -58,7 +58,7 @@ const ParamedicDashboard = () => {
           const ipData = await ipRes.json();
           if (ipData.city) {
             const locName = `${ipData.city}, ${ipData.region || ipData.country_name}`;
-            const serverRes = await fetch("http://localhost:5000/api/paramedic/location", {
+            const serverRes = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/paramedic/location", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ city: ipData.city, locationName: locName }),
@@ -91,7 +91,7 @@ const ParamedicDashboard = () => {
               placeName = geoData.address.suburb || geoData.address.city || geoData.address.town || geoData.address.county || "";
             }
 
-            const serverRes = await fetch("http://localhost:5000/api/paramedic/location", {
+            const serverRes = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/paramedic/location", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ 
@@ -130,7 +130,7 @@ const ParamedicDashboard = () => {
   useEffect(() => {
     const fetchAlerts = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/alerts");
+        const res = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/alerts");
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data)) {
@@ -152,7 +152,7 @@ const ParamedicDashboard = () => {
 
   const handleAccept = async (emergencyId: string) => {
     try {
-      await fetch(`http://localhost:5000/api/alerts/${emergencyId}/accept`, { method: "POST" });
+      await fetch(`https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/alerts/${emergencyId}/accept`, { method: "POST" });
       setAllEmergencies((prev) =>
         prev.map((e) => (e.id === emergencyId ? { ...e, status: "accepted" } : e))
       );
@@ -386,7 +386,7 @@ const ParamedicDashboard = () => {
                 onClick={() => {
                   const customLoc = prompt("Enter your duty city or zone:", "Sector 7 North Zone, Kurukshetra");
                   if (customLoc) {
-                    fetch("http://localhost:5000/api/paramedic/location", {
+                    fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/paramedic/location", {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({ locationName: customLoc }),

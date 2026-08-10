@@ -33,7 +33,7 @@ const ParamedicAdmin = () => {
 
   const fetchApplicants = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/admin/applicants");
+      const res = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/admin/applicants");
       if (res.ok) {
         const data = await res.json();
         setApplicants(data);
@@ -43,7 +43,7 @@ const ParamedicAdmin = () => {
 
   const handleVerify = async (id: string, newStatus: string) => {
     try {
-      await fetch("http://localhost:5000/api/admin/verify", {
+      await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/admin/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: newStatus }),

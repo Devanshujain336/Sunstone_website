@@ -32,7 +32,7 @@ export const ParamedicApplyModal = ({ isOpen, onClose, onSuccess }: ParamedicApp
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/paramedic/apply", {
+      const res = await fetch("https://sunstone-backend-git-main-garvsharma9s-projects.vercel.app/api/paramedic/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

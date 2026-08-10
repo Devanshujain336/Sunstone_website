@@ -67,7 +67,7 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-background/85 backdrop-blur-lg border-b border-border z-50">
+      <nav className="fixed top-0 w-full glass-nav z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={pendantIcon} alt="SUNSTONE pendant icon" className="w-9 h-9" />
@@ -125,7 +125,7 @@ const Home = () => {
                 alt="A grandmother and granddaughter sitting together on a sofa, the grandmother wearing a SUNSTONE pendant"
                 className="rounded-3xl shadow-[var(--shadow-strong)] w-full object-cover aspect-[4/3]"
               />
-              <div className="absolute -bottom-6 -left-4 sm:left-6 max-w-[19rem] bg-card border border-border rounded-2xl shadow-[var(--shadow-medium)] p-4">
+              <div className="absolute -bottom-6 -left-4 sm:left-6 max-w-[19rem] glass-panel !rounded-2xl p-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center shrink-0">
                     <HeartHandshake className="w-5 h-5" />
@@ -165,7 +165,7 @@ const Home = () => {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how-it-works" className="py-20 bg-secondary">
+      <section id="how-it-works" className="py-20 bg-white/40 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold">Three small steps. One big difference.</h2>
@@ -206,7 +206,7 @@ const Home = () => {
             <div className="grid md:grid-cols-[1fr_auto_1fr] items-center gap-8">
               <div className="space-y-3">
                 {channels.slice(0, 3).map((c) => (
-                  <div key={c.label} className="flex items-center gap-3 bg-card border border-border rounded-2xl px-4 py-3 shadow-[var(--shadow-soft)]">
+                  <div key={c.label} className="flex items-center gap-3 glass-tile px-4 py-3">
                     <div className="w-9 h-9 rounded-full bg-primary-light text-primary flex items-center justify-center">{c.icon}</div>
                     <span className="text-sm">{c.label}</span>
                   </div>
@@ -220,7 +220,7 @@ const Home = () => {
               </div>
               <div className="space-y-3">
                 {channels.slice(3).map((c) => (
-                  <div key={c.label} className="flex items-center gap-3 bg-card border border-border rounded-2xl px-4 py-3 shadow-[var(--shadow-soft)]">
+                  <div key={c.label} className="flex items-center gap-3 glass-tile px-4 py-3">
                     <div className="w-9 h-9 rounded-full bg-primary-light text-primary flex items-center justify-center">{c.icon}</div>
                     <span className="text-sm">{c.label}</span>
                   </div>
@@ -232,7 +232,7 @@ const Home = () => {
       </section>
 
       {/* PRODUCT SHOWCASE */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-white/40 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold">Made to be worn, not noticed.</h2>
@@ -255,7 +255,7 @@ const Home = () => {
               { icon: <BatteryCharging className="w-5 h-5" />, t: "Battery lasts about 30 days" },
               { icon: <Droplets className="w-5 h-5" />, t: "Water resistant — shower, garden, kitchen" },
             ].map((s) => (
-              <div key={s.t} className="flex items-center gap-3 bg-card border border-border rounded-2xl px-4 py-3">
+              <div key={s.t} className="flex items-center gap-3 glass-tile px-4 py-3">
                 <div className="w-9 h-9 rounded-full bg-primary-light text-primary flex items-center justify-center">{s.icon}</div>
                 <span className="text-sm">{s.t}</span>
               </div>
@@ -296,7 +296,7 @@ const Home = () => {
       </section>
 
       {/* PRICING */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-white/40 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold">Simple, family-first pricing.</h2>
@@ -314,7 +314,7 @@ const Home = () => {
               </ul>
               <Button className="btn-hero w-full mt-6">Start free trial</Button>
             </Card>
-            <Card className="card-elevated border-2 border-primary">
+            <Card className="card-elevated ring-2 ring-primary/70">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-primary">Family plan</p>
                 <span className="text-xs bg-primary text-primary-foreground rounded-full px-2 py-0.5">Most loved</span>
@@ -356,7 +356,7 @@ const Home = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-white/40 backdrop-blur-sm">
         <div className="container mx-auto px-4 max-w-3xl">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">Questions families often ask us.</h2>
           <div className="space-y-4">

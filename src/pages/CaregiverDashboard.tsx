@@ -36,7 +36,7 @@ const CaregiverDashboard = () => {
   // Demo data
   const [device] = useState<Device>({
     id: "SUN-KKR-001",
-    userName: "Ramesh Kumar",
+    userName: "Demo Patient A",
     battery: 87,
     connected: true,
     lastSeen: "Just now",
@@ -50,13 +50,13 @@ const CaregiverDashboard = () => {
   });
 
   const [emergencyContacts] = useState<EmergencyContact[]>([
-    { name: "Priya Kumar", phone: "+91-99999-00001", relation: "Daughter" },
-    { name: "Dr. Sanjeev Sharma", phone: "+91-99999-00002", relation: "Family Doctor" },
-    { name: "Rajesh Kumar", phone: "+91-99999-00003", relation: "Son" },
+    { name: "Demo Contact 1", phone: "+91-99999-00001", relation: "Daughter" },
+    { name: "Demo Doctor", phone: "+91-99999-00002", relation: "Family Doctor" },
+    { name: "Demo Contact 2", phone: "+91-99999-00003", relation: "Son" },
   ]);
 
   const [nearbyResponders] = useState([
-    { name: "Arjun Kumar", role: "Paramedic", distance: "1.2 km", available: true },
+    { name: "Demo Responder", role: "Paramedic", distance: "1.2 km", available: true },
     { name: "Meera Patel", role: "Nurse", distance: "1.8 km", available: true },
     { name: "Dr. Amit Singh", role: "Emergency Doctor", distance: "2.3 km", available: false },
   ]);
@@ -95,7 +95,7 @@ const CaregiverDashboard = () => {
                 PK
               </div>
               <div className="text-sm">
-                <p className="font-semibold">Priya Kumar</p>
+                <p className="font-semibold">Demo Contact 1</p>
                 <p className="text-muted-foreground">Caregiver</p>
               </div>
             </div>

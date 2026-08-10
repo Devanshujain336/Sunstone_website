@@ -34,10 +34,10 @@ const ParamedicDashboard = () => {
   const [emergencies] = useState<Emergency[]>([
     {
       id: "EMG001",
-      patientName: "Ramesh Kumar",
+      patientName: "Demo Patient A",
       age: 72,
       location: "Sector 7, NIT Kurukshetra",
-      exactLocation: "Building A-3, First Floor, Room 102",
+      exactLocation: "Sample Building, Floor 1",
       distance: "1.2 km",
       time: "2 minutes ago",
       healthInfo: {
@@ -50,7 +50,7 @@ const ParamedicDashboard = () => {
     },
     {
       id: "EMG002",
-      patientName: "Sunita Sharma",
+      patientName: "Demo Patient B",
       age: 68,
       location: "Sector 12, NIT Kurukshetra",
       exactLocation: "Behind Library, Faculty Quarters",
@@ -69,7 +69,7 @@ const ParamedicDashboard = () => {
   const [activeEmergencies] = useState<Emergency[]>([
     {
       id: "EMG003",
-      patientName: "Amit Verma",
+      patientName: "Demo Patient C",
       age: 75,
       location: "Sector 3, NIT Kurukshetra",
       exactLocation: "Near Main Gate, Security Office",
@@ -230,7 +230,7 @@ const ParamedicDashboard = () => {
                 AK
               </div>
               <div className="text-sm">
-                <p className="font-semibold">Arjun Kumar</p>
+                <p className="font-semibold">Demo Responder</p>
                 <p className="text-muted-foreground">Paramedic</p>
               </div>
             </div>

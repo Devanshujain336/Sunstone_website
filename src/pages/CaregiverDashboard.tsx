@@ -8,7 +8,6 @@ import {
   AlertCircle, User, Plus, Settings, Navigation, ArrowLeft
 } from "lucide-react";
 import pendantIcon from "@/assets/pendant-icon.png";
-import { WhatsAppAssistant } from "@/components/WhatsAppAssistant";
 
 interface Device {
   id: string;
@@ -209,9 +208,6 @@ const CaregiverDashboard = () => {
                 </div>
               </div>
             </Card>
-
-            {/* WhatsApp AI Assistant (Zero-App Chatbot) */}
-            <WhatsAppAssistant />
 
             {/* Nearby Responders */}
             <Card className="card-elevated">
